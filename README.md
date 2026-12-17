@@ -1,24 +1,24 @@
-# Solaire et éolien dans le parc électrique mondial
+# Météo USA · Jours humides, cumuls et températures
 
-**Noé Zidani · Statistiques exploratoires · 17 décembre 2026**
+**Noé Zidani · Projet individuel · Statistiques exploratoires · 17 décembre 2026**
 
-Document de travail. Réservation du jeu à confirmer et interprétations personnelles à rédiger avant le rendu.
+[Notebook exécuté](notebooks/analyse.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/stats-exploratoires-zidani/blob/main/notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/meteo_usa/FICHE.md)
 
-[Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/stats-exploratoires-zidani/blob/main/notebooks/analyse.ipynb) · [Notebook](notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/centrales/FICHE.md)
+> Travail en cours. Les calculs sont exécutés. Les interprétations, les justifications et les limites personnelles restent à rédiger.
 
-## Questions de départ proposées
+## Questions
 
-1. De combien la puissance installée moyenne diffère-t-elle entre centrales solaires et éoliennes ?
-2. Quelle relation observe-t-on entre puissance installée et électricité déclarée en 2019 ?
-3. Parmi les deux technologies retenues, la part de l’éolien varie-t-elle selon la région du monde ?
+1. Quelle ville compte le plus de jours avec précipitations et laquelle enregistre le cumul le plus élevé ?
+2. Les villes avec davantage de jours humides ont-elles aussi un cumul annuel plus élevé ?
+3. À ville identique, la température moyenne diffère-t-elle entre jours humides et jours secs ?
 
 ## Jeu de données
 
-Le fichier du World Resources Institute sous licence CC BY 4.0 contient 34 936 centrales. Une ligne représente une installation. La sélection solaire et éolienne compte 16 009 lignes. Le calcul sur la production de 2019 en utilise 4 395 et le tableau régional 16 008.
+FiveThirtyEight a réuni des relevés de Weather Underground sous licence CC BY 4.0. Une ligne correspond à une ville et un jour. Le jeu du cours couvre dix stations, du 1ᵉʳ juillet 2014 au 30 juin 2015. Les contrôles conservent 3 650 lignes sur 3 650. Un jour humide correspond ici à une quantité de précipitations strictement positive, pluie ou neige.
 
 ## Reproduire l’analyse
 
-Dans Colab, cliquer sur **Tout exécuter**. Le notebook cherche d’abord le fichier du catalogue local. Si le notebook est ouvert seul, il utilise le CSV public du dépôt.
+Dans Colab, sélectionner **Exécution → Tout exécuter**. Le notebook utilise le CSV du catalogue local ou, si le notebook est ouvert seul, la copie du même CSV dans ce dépôt public.
 
 En local, lancer ces commandes puis choisir **Noyau → Redémarrer et tout exécuter**.
 
@@ -29,30 +29,32 @@ python -m pip install -r requirements.txt
 python -m jupyter lab notebooks/analyse.ipynb
 ```
 
-## Résultats clés à rédiger
+## Résultats numériques à interpréter
 
-| Question | Chiffre à relever | Lecture personnelle |
-|---|---|---|
-| Puissance | Écart des moyennes en MW et intervalle de confiance | À compléter |
-| Production | Corrélations sur les observations renseignées | À compléter |
-| Région | Écart de proportions et V de Cramér | À compléter |
+![Jours avec précipitations et cumul par ville de juillet 2014 à juin 2015](figures/precipitations.png)
 
-La figure de la partie 4.2 est enregistrée dans `figures/production.png`. Ajouter la figure et une phrase de lecture.
+**Lecture personnelle à rédiger** · Comparer les deux classements avec les nombres de jours et les quantités en millimètres.
 
-## Limites à discuter
+| Mesure | Valeurs calculées |
+|---|---|
+| Maxima sur la période | Indianapolis, 141 jours humides · Houston, 1 640,84 mm |
+| Nombre de jours humides et cumul dans les 10 villes | Pearson r = 0,853 et p = 0,00169 · Spearman ρ = 0,612 |
+| Température des jours humides moins celle des jours secs, 10 paires | Écart moyen de +0,030 °C · IC à 95 % de −1,84 à +1,90 °C · p = 0,972 |
 
-- Quelles installations sont représentées parmi les déclarations de production en 2019 ?
-- Quelle autre variable peut influencer la comparaison entre technologies ?
+## Limites à rédiger
+
+- Quelles conclusions peut-on étendre à d’autres années ou à d’autres villes ?
+- Comment la saison et la proximité entre villes peuvent-elles influencer les comparaisons ?
 
 ## Répartition du travail
 
-Nom renseigné pour ce brouillon individuel · Noé Zidani. Préciser ici les tâches effectivement réalisées lors de la relecture.
+Projet individuel de Noé Zidani. À préciser après relecture, notamment les méthodes retenues, les vérifications et la rédaction personnelle.
 
 ## Usage de l’IA
 
-ChatGPT a comparé les consignes avec un précédent notebook, retrouvé le modèle officiel, aidé à configurer GitHub et Colab, proposé trois questions et adapté les cellules Python du modèle pour les graphiques, les contrôles, les croisements et les tests. Les interprétations restent à rédiger par l’étudiant. Préciser les propositions conservées ou modifiées et vérifier avec l’enseignant le périmètre d’aide accepté.
+ChatGPT a comparé les consignes avec un précédent portfolio, retrouvé le modèle du cours, préparé le dépôt, proposé les questions et adapté le code Python des parties 0 à 5. Il a aussi aidé à exécuter les cellules, à vérifier les graphiques et à reporter les valeurs numériques dans ce README. Les réponses aux questions et les interprétations restent à rédiger personnellement. Préciser ce qui a été retenu après vérification avec l’enseignant.
 
 ## Sources
 
-- Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. *Global Power Plant Database*, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
-- [Modèle de Thiago Lefebure](https://github.com/thiagolefebure/stats-exploratoires-modele), notebook des parties 0 à 6 et catalogue du 15 décembre 2026.
+- FiveThirtyEight. *What 12 Months Of Record-Setting Temperatures Looks Like Across The U.S.*, données [us-weather-history](https://github.com/fivethirtyeight/data/tree/master/us-weather-history). [Licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Modèle de Thiago Lefebure](https://github.com/thiagolefebure/stats-exploratoires-modele), structure du notebook, exemples de code et catalogue extrait le 15 décembre 2026.
