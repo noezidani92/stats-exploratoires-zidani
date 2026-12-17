@@ -1,70 +1,58 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Solaire et éolien dans le parc électrique mondial
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Noé Zidani · Statistiques exploratoires · 17 décembre 2026**
 
-# Titre de votre projet
+Document de travail. Réservation du jeu à confirmer et interprétations personnelles à rédiger avant le rendu.
 
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
+[Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/stats-exploratoires-zidani/blob/main/notebooks/analyse.ipynb) · [Notebook](notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/centrales/FICHE.md)
 
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+## Questions de départ proposées
 
-## Question
-
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+1. De combien la puissance installée moyenne diffère-t-elle entre centrales solaires et éoliennes ?
+2. Quelle relation observe-t-on entre puissance installée et électricité déclarée en 2019 ?
+3. Parmi les deux technologies retenues, la part de l’éolien varie-t-elle selon la région du monde ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Le fichier du World Resources Institute sous licence CC BY 4.0 contient 34 936 centrales. Une ligne représente une installation. La sélection solaire et éolienne compte 16 009 lignes. Le calcul sur la production de 2019 en utilise 4 395 et le tableau régional 16 008.
 
-## Reproduire l'analyse
+## Reproduire l’analyse
+
+Dans Colab, cliquer sur **Tout exécuter**. Le notebook cherche d’abord le fichier du catalogue local. Si le notebook est ouvert seul, il utilise le CSV public du dépôt.
+
+En local, lancer ces commandes puis choisir **Noyau → Redémarrer et tout exécuter**.
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
-pip install -r requirements.txt
-jupyter lab notebooks/analyse.ipynb
+git clone https://github.com/noezidani92/stats-exploratoires-zidani.git
+cd stats-exploratoires-zidani
+python -m pip install -r requirements.txt
+python -m jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+## Résultats clés à rédiger
 
-## Résultats clés
+| Question | Chiffre à relever | Lecture personnelle |
+|---|---|---|
+| Puissance | Écart des moyennes en MW et intervalle de confiance | À compléter |
+| Production | Corrélations sur les observations renseignées | À compléter |
+| Région | Écart de proportions et V de Cramér | À compléter |
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+La figure de la partie 4.2 est enregistrée dans `figures/production.png`. Ajouter la figure et une phrase de lecture.
 
-1. 
-2. 
-3. 
+## Limites à discuter
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
-
-## Limites
-
-- 
-- 
+- Quelles installations sont représentées parmi les déclarations de production en 2019 ?
+- Quelle autre variable peut influencer la comparaison entre technologies ?
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Nom renseigné pour ce brouillon individuel · Noé Zidani. Préciser ici les tâches effectivement réalisées lors de la relecture.
 
-## Usage de l'IA
+## Usage de l’IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+ChatGPT a comparé les consignes avec un précédent notebook, retrouvé le modèle officiel, aidé à configurer GitHub et Colab, proposé trois questions et adapté les cellules Python du modèle pour les graphiques, les contrôles, les croisements et les tests. Les interprétations restent à rédiger par l’étudiant. Préciser les propositions conservées ou modifiées et vérifier avec l’enseignant le périmètre d’aide accepté.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. *Global Power Plant Database*, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
+- [Modèle de Thiago Lefebure](https://github.com/thiagolefebure/stats-exploratoires-modele), notebook des parties 0 à 6 et catalogue du 15 décembre 2026.
