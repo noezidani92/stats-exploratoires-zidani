@@ -45,7 +45,7 @@ Une station représente chaque ville. Les 10 stations ne sont pas un échantillo
 
 ## Répartition du travail et usage de l’IA
 
-J’ai choisi le jeu de données `meteo_usa`. J’ai travaillé avec ChatGPT pour finaliser le notebook, le code et les graphiques. ChatGPT a rédigé les interprétations, la conclusion et les limites. Pour préparer l’oral, il m’a demandé d’expliquer pourquoi Houston reçoit plus d’eau qu’Indianapolis malgré moins de jours humides.
+J’ai choisi le jeu de données `meteo_usa`. J’ai travaillé avec ChatGPT pour finaliser le notebook, le code et les graphiques. j’ai rédigé les interprétations, la conclusion et les limites. Pour préparer l’oral, l’IA m’a demandé d’expliquer pourquoi Houston reçoit plus d’eau qu’Indianapolis malgré moins de jours humides.
 
 ## Sources
 
