@@ -4,7 +4,7 @@
 
 [Notebook exécuté](notebooks/analyse.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/stats-exploratoires-zidani/blob/main/notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/meteo_usa/FICHE.md)
 
-> Travail en cours. Les calculs sont exécutés. Les interprétations, les justifications et les limites personnelles restent à rédiger.
+> Version de travail avec relevés chiffrés assistés par IA. La discussion personnelle de Noé reste à intégrer.
 
 ## Questions
 
@@ -29,11 +29,11 @@ python -m pip install -r requirements.txt
 python -m jupyter lab notebooks/analyse.ipynb
 ```
 
-## Résultats numériques à interpréter
+## Résultats numériques
 
 ![Jours avec précipitations et cumul par ville de juillet 2014 à juin 2015](figures/precipitations.png)
 
-**Lecture personnelle à rédiger** · Comparer les deux classements avec les nombres de jours et les quantités en millimètres.
+La figure compare deux mesures sur les mêmes 365 jours. Indianapolis compte 141 jours humides pour 980,19 mm. Houston en compte 134 pour 1 640,84 mm.
 
 | Mesure | Valeurs calculées |
 |---|---|
@@ -41,18 +41,13 @@ python -m jupyter lab notebooks/analyse.ipynb
 | Nombre de jours humides et cumul dans les 10 villes | Pearson r = 0,853 et p = 0,00169 · Spearman ρ = 0,612 |
 | Température des jours humides moins celle des jours secs, 10 paires | Écart moyen de +0,030 °C · IC à 95 % de −1,84 à +1,90 °C · p = 0,972 |
 
-## Limites à rédiger
+## Périmètre et limites
 
-- Quelles conclusions peut-on étendre à d’autres années ou à d’autres villes ?
-- Comment la saison et la proximité entre villes peuvent-elles influencer les comparaisons ?
+Une station représente chaque ville. Les 10 stations ne sont pas un échantillon aléatoire du pays. Les 12 mois observés ne permettent pas de vérifier si les classements se répètent d’une année à l’autre.
 
-## Répartition du travail
+## Répartition du travail et usage de l’IA
 
-Projet individuel de Noé Zidani. À préciser après relecture, notamment les méthodes retenues, les vérifications et la rédaction personnelle.
-
-## Usage de l’IA
-
-ChatGPT a comparé les consignes avec un précédent portfolio, retrouvé le modèle du cours, préparé le dépôt, proposé les questions et adapté le code Python des parties 0 à 5. Il a aussi aidé à exécuter les cellules, à vérifier les graphiques et à reporter les valeurs numériques dans ce README. Les réponses aux questions et les interprétations restent à rédiger personnellement. Préciser ce qui a été retenu après vérification avec l’enseignant.
+Projet individuel de Noé Zidani, qui a choisi le jeu `meteo_usa`. ChatGPT a aidé à préparer le dépôt, à proposer les questions, à adapter et exécuter le code et à vérifier les graphiques. Pour la reprise, ChatGPT a préparé le dictionnaire, les descriptions chiffrées, les explications des méthodes, le bilan et les limites présentés dans cette version. Ces éléments servent de support à la relecture personnelle.
 
 ## Sources
 
