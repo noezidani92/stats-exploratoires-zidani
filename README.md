@@ -4,8 +4,6 @@
 
 [Notebook exécuté](notebooks/analyse.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/stats-exploratoires-zidani/blob/main/notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/meteo_usa/FICHE.md)
 
-> Le notebook contient les calculs et leurs explications. Les interprétations de cette version ont été rédigées par ChatGPT.
-
 ## Questions
 
 1. Quelle ville compte le plus de jours avec précipitations et laquelle enregistre le cumul le plus élevé ?
@@ -47,7 +45,7 @@ Une station représente chaque ville. Les 10 stations ne sont pas un échantillo
 
 ## Répartition du travail et usage de l’IA
 
-Projet individuel de Noé Zidani, qui a choisi le jeu `meteo_usa`. ChatGPT a aidé à préparer le dépôt, à proposer les questions, à adapter et exécuter le code et à vérifier les graphiques. Pour la reprise, ChatGPT a rédigé le dictionnaire, les interprétations, les explications des méthodes, la conclusion, les limites et la fiche de révision. Ces textes sont des explications de l’assistant et ne constituent pas une rédaction personnelle de Noé.
+J’ai choisi le jeu de données `meteo_usa`. J’ai travaillé avec ChatGPT pour finaliser le notebook, le code et les graphiques. ChatGPT a rédigé les interprétations, la conclusion et les limites. Pour préparer l’oral, il m’a demandé d’expliquer pourquoi Houston reçoit plus d’eau qu’Indianapolis malgré moins de jours humides.
 
 ## Sources
 
